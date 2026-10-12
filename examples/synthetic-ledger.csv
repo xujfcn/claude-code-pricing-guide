@@ -1,0 +1,4 @@
+request_id,model,status,uncached_input,output,cache_read,cache_write,other_usd,actual_usd
+example-1,claude-sonnet-4-6,success,10000,2000,0,0,0,
+example-2,claude-sonnet-4-6,success,1000,500,9000,0,0,
+example-3,claude-sonnet-4-6,failed,500,0,0,0,0,

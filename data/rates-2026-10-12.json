@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-10-12",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "group": "default",
+  "kind": "dated-public-feed-snapshot",
+  "source": "https://crazyrouter.com/api/pricing",
+  "models": {
+    "claude-sonnet-4-6": {
+      "uncached_input": "1.95",
+      "output": "9.75",
+      "cache_read": "0.195",
+      "cache_write": null
+    },
+    "claude-opus-4-8": {
+      "uncached_input": "3.25",
+      "output": "16.25",
+      "cache_read": "0.325",
+      "cache_write": null
+    }
+  }
+}

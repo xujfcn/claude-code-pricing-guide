@@ -1,5 +1,11 @@
 # Claude Code API pricing: estimate costs from current rates
 
+## Practical guides / 实操入口
+
+- [可复算账本 / Ledger calculator](docs/ledger.md)
+- [三个固定编码任务 / Reproducible task fixtures](benchmarks/README.md)
+
+
 Updated 2026-10-12. This guide covers Crazyrouter, an independent third-party gateway. Claude subscriptions and API credits are separate products; see [Anthropic pricing](https://claude.com/pricing) for subscription terms.
 
 ## Current model rates

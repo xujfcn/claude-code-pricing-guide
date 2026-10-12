@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-12",
+  "source": "Maintainer minimal Anthropic Messages request during the repository audit",
+  "model": "claude-opus-4-8",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 11,
+    "output_tokens": 4,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "actual_billed_usd": null,
+  "limits": "One minimal connectivity request, not a coding task. Usage is observed; monetary amount is estimated from the dated public feed. No customer data or credentials are included."
+}
