@@ -1,112 +1,72 @@
-# Claude Code Pricing 2026: Complete Cost Breakdown & How to Save 45%
+# Claude Code API pricing: estimate costs from current rates
 
-> **Last Updated: February 2026** | The most comprehensive Claude Code pricing guide on the internet.
+Updated 2026-10-12. This guide covers Crazyrouter, an independent third-party gateway. Claude subscriptions and API credits are separate products; see [Anthropic pricing](https://claude.com/pricing) for subscription terms.
 
-## Table of Contents
-- [What is Claude Code?](#what-is-claude-code)
-- [Claude Code Pricing Plans](#claude-code-pricing-plans)
-- [Cost Per Task Breakdown](#cost-per-task-breakdown)
-- [How to Save 45% on Claude Code](#how-to-save-45-on-claude-code)
-- [Setup Guide](#setup-guide)
-- [FAQ](#faq)
+## Current model rates
 
-## What is Claude Code?
+Use the [live Claude catalogue](https://crazyrouter.com/en/models/anthropic?utm_source=github&utm_campaign=claude-code-pricing-guide&utm_content=readme_01__en&utm_medium=github_readme) and [pricing page](https://crazyrouter.com/en/pricing?utm_source=github&utm_campaign=claude-code-pricing-guide&utm_content=readme_02__en&utm_medium=github_readme). This snapshot is from [Crazyrouter's public pricing API](https://crazyrouter.com/api/pricing), default account group, USD per one million tokens:
 
-Claude Code is Anthropic's agentic AI coding assistant. It runs in your terminal, VS Code, JetBrains, desktop app, and browser. It reads your codebase, edits files, runs commands, and generates pull requests.
+| Exact model ID | Uncached input | Output | Cached input |
+|---|---:|---:|---:|
+| `claude-opus-4-8` | $3.25 | $16.25 | $0.325 |
+| `claude-opus-4-6` | $3.25 | $16.25 | $0.325 |
+| `claude-sonnet-4-6` | $1.95 | $9.75 | $0.195 |
 
-## Claude Code Pricing Plans
+These are Crazyrouter rates, not independently verified Anthropic list prices. Cache creation, long-context tiers, account groups and other model-specific charges must be checked separately. There is no universal percentage discount.
 
-| Plan | Monthly Cost | Model Access | Best For |
-|------|-------------|-------------|---------|
-| Claude Pro | $20/mo | Sonnet 4 | Light usage |
-| Claude Max 5x | $100/mo | Opus 4.6 (5x usage) | Regular developers |
-| Claude Max 20x | $200/mo | Opus 4.6 (20x usage) | Heavy usage |
-| API (Pay-as-you-go) | Variable | All models | Production / Teams |
+## Estimate a task
 
-### API Pricing (Pay Per Token)
+```text
+Cost = uncached input tokens × input rate / 1,000,000
+     + output tokens × output rate / 1,000,000
+     + cached input tokens × cache-read rate / 1,000,000
+     + cache creation and other applicable charges
+```
 
-| Model | Input (per 1M tokens) | Output (per 1M tokens) |
-|-------|----------------------|------------------------|
-| Claude Opus 4.6 | $15.00 | $75.00 |
-| Claude Sonnet 4 | $3.00 | $15.00 |
-| Claude Haiku 3.5 | $0.80 | $4.00 |
+Example: 10,000 uncached input tokens and 2,000 output tokens with `claude-opus-4-8`, without other charges, cost `10,000 × 3.25 / 1,000,000 + 2,000 × 16.25 / 1,000,000 = $0.065` at these rates.
 
-## Cost Per Task Breakdown
+A coding task can include many calls, repeated context and tool results. Use actual usage records instead of estimating a monthly bill from output tokens alone. This is not a typical-task or annual-savings promise.
 
-Typical Claude Code tasks and their approximate costs (Opus 4.6):
+## Claude Code setup
 
-| Task | ~Tokens Used | Official Cost | With Crazyrouter |
-|------|-------------|---------------|-----------------|
-| Bug fix (simple) | 10K output | $0.75 | $0.41 |
-| Feature implementation | 50K output | $3.75 | $2.06 |
-| Full file refactor | 100K output | $7.50 | $4.13 |
-| PR review + fixes | 30K output | $2.25 | $1.24 |
-| **Monthly (typical dev)** | **~2M output** | **$150** | **$82.50** |
-
-## How to Save 45% on Claude Code
-
-Use an API aggregator like [Crazyrouter](https://crazyrouter.com) to access Claude Code at 55% of official pricing:
-
-| Model | Official Price | Crazyrouter Price | Savings |
-|-------|---------------|-------------------|---------|
-| Claude Opus 4.6 | $15 / $75 | $8.25 / $41.25 | **45%** |
-| Claude Sonnet 4 | $3 / $15 | $1.65 / $8.25 | **45%** |
-| Claude Haiku 3.5 | $0.80 / $4 | $0.44 / $2.20 | **45%** |
-
-**Annual savings for a typical developer: ~$810/year**
-
-## Setup Guide
-
-### Using Claude Code with Crazyrouter
+Create a key in the [console](https://crazyrouter.com/console/token?utm_source=github&utm_campaign=claude-code-pricing-guide&utm_content=readme_04__en&utm_medium=github_readme). Set variables in the terminal that launches Claude Code:
 
 ```bash
-# Set environment variables
-export ANTHROPIC_BASE_URL=https://crazyrouter.com
-export ANTHROPIC_API_KEY=sk-your-crazyrouter-key
-
-# Start Claude Code as normal
+export ANTHROPIC_BASE_URL="https://crazyrouter.com"
+export ANTHROPIC_AUTH_TOKEN="YOUR_CRAZYROUTER_API_KEY"
+export ANTHROPIC_MODEL="claude-opus-4-8"
 claude
 ```
 
-### Python API Access
+Use a clean root URL: Anthropic clients append `/v1/messages`. Avoid conflicting credentials from another provider. [Full integration guide](https://crazyrouter.com/en/integrations/claude-code?utm_source=github&utm_campaign=claude-code-pricing-guide&utm_content=readme_05__en&utm_medium=github_readme).
+
+## Python: Anthropic Messages
+
+Install `anthropic` and set `CRAZYROUTER_API_KEY` locally:
 
 ```python
-import openai
+import os
+from anthropic import Anthropic
 
-client = openai.OpenAI(
-    base_url="https://crazyrouter.com/v1",
-    api_key="sk-your-crazyrouter-key"
+client = Anthropic(base_url="https://crazyrouter.com", api_key=os.environ["CRAZYROUTER_API_KEY"])
+response = client.messages.create(
+    model="claude-opus-4-8",
+    max_tokens=64,
+    messages=[{"role": "user", "content": "Reply OK"}],
 )
-
-response = client.chat.completions.create(
-    model="claude-opus-4-6",
-    messages=[{"role": "user", "content": "Refactor this function for better performance"}]
-)
+for block in response.content:
+    if block.type == "text":
+        print(block.text)
 ```
 
-### Using with CC-Switch
+The minimal Messages request returned HTTP 200 on 2026-10-12. Routing and availability can change; this does not establish performance equivalence with another provider.
 
-[CC-Switch](https://github.com/farion1231/cc-switch) supports Crazyrouter as a built-in provider. One-click switching between providers.
+## Avoid common mistakes
 
-## FAQ
+- Verify exact model IDs and endpoint compatibility before sending requests.
+- For HTTP 400, check JSON schema, required `max_tokens`, context length and unsupported parameters.
+- For 401/403, check credentials and access; for 429, inspect quota and rate limits.
+- `/v1/models` checks authentication and discovery; it does not generate output.
+- Trial credits and payment terms are displayed in your account; no fixed signup credit is promised here.
 
-### How much does Claude Code cost per month?
-Subscription plans range from $20/mo (Pro) to $200/mo (Max 20x). API usage is pay-as-you-go starting from ~$0.80 per 1M input tokens.
-
-### Can I use Claude Code with a third-party API provider?
-Yes. Claude Code supports third-party providers. Set `ANTHROPIC_BASE_URL` to your provider's endpoint.
-
-### Is Crazyrouter's Claude the same as official Claude?
-Yes. Same model, same quality, same responses. Crazyrouter routes to official Anthropic infrastructure at bulk pricing.
-
-### How do I get started?
-1. [Sign up at crazyrouter.com](https://crazyrouter.com) — get $2 free credit
-2. Set your environment variables
-3. Use Claude Code as normal
-
----
-
-**🔗 Links:**
-- [Crazyrouter — 300+ AI Models, One API Key](https://crazyrouter.com)
-- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code/overview)
-- [CC-Switch — Manage AI Coding Agents](https://github.com/farion1231/cc-switch)
+[API documentation](https://docs.crazyrouter.com?utm_source=github&utm_campaign=claude-code-pricing-guide&utm_content=readme_06__en&utm_medium=github_readme) · [Claude Code scripts](https://github.com/xujfcn/crazyrouter-claude-code)
